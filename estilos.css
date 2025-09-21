@@ -1,0 +1,85 @@
+body {
+    font-family: 'Times New Roman', Times, serif; /* Fuente Times New Roman */
+    background-color: #f8f0e3; /* Color crema tipo periódico */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+
+.card {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 900px; /* Aumentamos el ancho máximo de la tarjeta para que quepan 3 elementos */
+    width: 95%; /* Asegura que la tarjeta use un buen porcentaje del ancho disponible */
+    text-align: center;
+}
+
+h1 {
+    color: #e6b800;
+    font-family: 'Cursive', sans-serif; /* Mantenemos una fuente cursiva para el título si te gusta ese toque, o cámbiala a Times New Roman también */
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+/* Nuevo estilo para el contenedor de las imágenes y el video */
+.media-container {
+    display: flex; /* Permite que los elementos se coloquen uno al lado del otro */
+    justify-content: center; /* Centra los elementos horizontalmente */
+    align-items: center; /* Alinea verticalmente los elementos */
+    gap: 15px; /* Espacio entre las imágenes/video */
+    margin: 20px 0;
+    flex-wrap: wrap; /* Permite que los elementos salten a la siguiente línea en pantallas pequeñas */
+}
+
+.media-container img,
+.media-container iframe {
+    width: calc(33.33% - 15px); /* Cada elemento ocupa aproximadamente un tercio del espacio menos el gap */
+    max-width: 250px; /* Tamaño máximo para que no sean demasiado grandes */
+    height: auto; /* Altura automática para mantener la proporción */
+    min-height: 150px; /* Altura mínima para el iframe por si el contenido lo requiere */
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    object-fit: cover; /* Para imágenes, asegura que cubran el espacio sin distorsionarse */
+}
+
+/* Estilo específico para el iframe para asegurar que el alto se vea bien */
+.media-container iframe {
+    aspect-ratio: 16 / 9; /* Mantiene la proporción de video estándar (ancho/alto) */
+    width: calc(33.33% - 15px);
+    max-width: 250px;
+}
+
+
+.message-body {
+    text-align: left;
+    line-height: 1.6;
+    font-size: 1.1em;
+}
+
+p {
+    margin-bottom: 15px;
+}
+
+.signature {
+    margin-top: 30px;
+    text-align: right;
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* Media Queries para hacer el diseño responsivo en pantallas más pequeñas */
+@media (max-width: 768px) {
+    .media-container {
+        flex-direction: column; /* Apila los elementos verticalmente en pantallas pequeñas */
+    }
+    .media-container img,
+    .media-container iframe {
+        width: 90%; /* Ocupa casi todo el ancho disponible */
+        max-width: 400px; /* Limita el ancho máximo en pantallas pequeñas */
+    }
+}
